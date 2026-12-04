@@ -1,7 +1,8 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/player_controller.gd" id="1_player"]
 [ext_resource type="Script" path="res://scripts/mobile_controls.gd" id="2_controls"]
+[ext_resource type="Script" path="res://scripts/camera_look.gd" id="3_camera_look"]
 
 [sub_resource type="BoxShape3D" id="FloorCollision"]
 size = Vector3(40, 1, 40)
@@ -44,6 +45,7 @@ mesh = SubResource("PlayerMesh")
 
 [node name="CameraPivot" type="Node3D" parent="Player"]
 position = Vector3(0, 1.4, 0)
+script = ExtResource("3_camera_look")
 
 [node name="Camera3D" type="Camera3D" parent="Player/CameraPivot"]
 position = Vector3(0, 2.5, 5.5)
