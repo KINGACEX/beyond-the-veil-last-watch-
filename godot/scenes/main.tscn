@@ -1,6 +1,7 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/player_controller.gd" id="1_player"]
+[ext_resource type="Script" path="res://scripts/mobile_controls.gd" id="2_controls"]
 
 [sub_resource type="BoxShape3D" id="FloorCollision"]
 size = Vector3(40, 1, 40)
@@ -48,3 +49,6 @@ position = Vector3(0, 1.4, 0)
 position = Vector3(0, 2.5, 5.5)
 rotation = Vector3(-0.35, 0, 0)
 current = true
+
+[node name="MobileControls" type="CanvasLayer" parent="."]
+script = ExtResource("2_controls")
