@@ -22,10 +22,12 @@ func _ready() -> void:
 func _ensure_key(action_name: String, key: Key) -> void:
     if not InputMap.has_action(action_name):
         InputMap.add_action(action_name)
+    for existing_event in InputMap.action_get_events(action_name):
+        if existing_event is InputEventKey and existing_event.physical_keycode == key:
+            return
     var event := InputEventKey.new()
     event.physical_keycode = key
-    if not InputMap.action_get_events(action_name).any(func(e): return e is InputEventKey and e.physical_keycode == key):
-        InputMap.action_add_event(action_name, event)
+    InputMap.action_add_event(action_name, event)
 
 func _physics_process(delta: float) -> void:
     if not is_on_floor():
