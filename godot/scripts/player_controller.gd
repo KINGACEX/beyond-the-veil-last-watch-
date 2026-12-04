@@ -5,6 +5,20 @@ extends CharacterBody3D
 @export var jump_velocity: float = 4.5
 @export var gravity: float = 9.8
 
+func _ready() -> void:
+    _register_key_action("move_left", KEY_A)
+    _register_key_action("move_right", KEY_D)
+    _register_key_action("move_forward", KEY_W)
+    _register_key_action("move_back", KEY_S)
+    _register_key_action("jump", KEY_SPACE)
+
+func _register_key_action(action_name: String, key: Key) -> void:
+    if not InputMap.has_action(action_name):
+        InputMap.add_action(action_name)
+    var event := InputEventKey.new()
+    event.physical_keycode = key
+    InputMap.action_add_event(action_name, event)
+
 func _physics_process(delta: float) -> void:
     if not is_on_floor():
         velocity.y -= gravity * delta
