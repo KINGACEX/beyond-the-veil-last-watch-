@@ -1,34 +1,45 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/player_controller.gd" id="1_player"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
-size = Vector3(30, 1, 30)
+[sub_resource type="BoxShape3D" id="FloorCollision"]
+size = Vector3(40, 1, 40)
+
+[sub_resource type="BoxMesh" id="FloorMesh"]
+size = Vector3(40, 1, 40)
+
+[sub_resource type="CapsuleShape3D" id="PlayerCollision"]
+radius = 0.38
+height = 1.8
+
+[sub_resource type="CapsuleMesh" id="PlayerMesh"]
+radius = 0.38
+height = 1.8
 
 [node name="Main" type="Node3D"]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 rotation = Vector3(-0.785398, -0.523599, 0)
+shadow_enabled = true
 
 [node name="Floor" type="StaticBody3D" parent="."]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
-shape = SubResource("BoxShape3D_floor")
+shape = SubResource("FloorCollision")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
-mesh = BoxMesh.new()
+mesh = SubResource("FloorMesh")
 
 [node name="Player" type="CharacterBody3D" parent="."]
 position = Vector3(0, 1, 0)
 script = ExtResource("1_player")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
-shape = CapsuleShape3D.new()
+shape = SubResource("PlayerCollision")
 
 [node name="Visual" type="MeshInstance3D" parent="Player"]
-mesh = CapsuleMesh.new()
+position = Vector3(0, 0, 0)
+mesh = SubResource("PlayerMesh")
 
 [node name="CameraPivot" type="Node3D" parent="Player"]
 position = Vector3(0, 1.4, 0)
